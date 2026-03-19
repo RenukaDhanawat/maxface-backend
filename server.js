@@ -55,3 +55,19 @@ app.listen(process.env.PORT || 5000, () => {
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ MongoDB connected successfully'))
   .catch(err => console.log('⚠️ MongoDB not connected - running without DB'));
+
+
+app.post('/api/chat', async (req, res) => {
+  try {
+    const { message } = req.body;
+
+    // Simple reply (for testing)
+    res.json({
+      reply: "You said: " + message
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ reply: "Server error" });
+  }
+});
