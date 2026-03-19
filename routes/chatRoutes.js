@@ -10,17 +10,17 @@ router.post('/', async (req, res) => {
   try {
     const { message } = req.body;
 
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [{ role: "user", content: message }],
+    const completion = await openai.responses.create({
+      model: "gpt-4.1-mini",
+      input: message
     });
 
     res.json({
-      reply: completion.choices[0].message.content
+      reply: completion.output[0].content[0].text
     });
 
   } catch (error) {
-    console.error("❌ Chat Error:", error);
+    console.error("❌ FULL ERROR:", error);
     res.status(500).json({
       reply: "AI error - check server logs"
     });
