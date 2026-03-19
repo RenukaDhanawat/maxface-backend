@@ -5,12 +5,13 @@ const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
 require('dotenv').config();
+const OpenAI = require("openai");
 
 const app = express();
 
 // ✅ Middleware
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
@@ -56,28 +57,3 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ MongoDB connected successfully'))
   .catch(err => console.log('⚠️ MongoDB not connected - running without DB'));
 
-
-import OpenAI from "openai";
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
-
-app.post('/api/chat', async (req, res) => {
-  try {
-    const { message } = req.body;
-
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [{ role: "user", content: message }],
-    });
-
-    res.json({
-      reply: completion.choices[0].message.content
-    });
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ reply: "AI error" });
-  }
-});
